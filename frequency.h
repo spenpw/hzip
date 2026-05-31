@@ -10,6 +10,6 @@ unsigned int get_frequency(struct FreqTable table, unsigned char byte);
 
 void increment_frequency(struct FreqTable table, unsigned char byte);
 
-struct FreqTable generate_frequencies(const unsigned char* buffer, int size);
+struct FreqTable generate_frequencies(const unsigned char* buffer, long size);
 
 void print_frequency_table(struct FreqTable table);

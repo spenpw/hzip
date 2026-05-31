@@ -20,7 +20,7 @@ struct HTree* combine_trees(struct HTree* tree_1, struct HTree* tree_2) {
     return new_tree;
 }
 
-struct HTree* create_leaf_tree(unsigned int freq, char data) {
+struct HTree* create_leaf_tree(unsigned int freq, unsigned char data) {
     struct HTree* new_tree = calloc(1, sizeof(struct HTree));
     assert(new_tree);
     new_tree->freq = freq;
@@ -30,6 +30,7 @@ struct HTree* create_leaf_tree(unsigned int freq, char data) {
 }
 
 void destroy_tree(struct HTree* tree) {
+    if (!tree) return;
     if (!tree->is_leaf) {
         destroy_tree(tree->left);
         destroy_tree(tree->right);
@@ -53,6 +54,10 @@ void insert_tree_to_table(struct HTree* tree, struct KeyTable table, unsigned in
 
 struct KeyTable convert_tree_to_keys(struct HTree* tree) {
     struct KeyTable table = create_key_table();
-    insert_tree_to_table(tree, table, 0, 0);
+    if (tree->is_leaf) {
+        set_key_table_value(table, tree->leaf_data, 0, 1);
+    } else {
+        insert_tree_to_table(tree, table, 0, 0);
+    }
     return table;
 }

@@ -1,8 +1,8 @@
 #include <stdio.h>
 
-int get_file_size(FILE* file) {
+long get_file_size(FILE* file) {
     fseek(file, 0L, SEEK_END);
-    int size = ftell(file);
+    long size = ftell(file);
     rewind(file);
     return size;
 }

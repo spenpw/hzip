@@ -11,20 +11,20 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    FILE* input_file = fopen(argv[1], "r");
+    FILE* input_file = fopen(argv[2], "rb");
     if (!input_file) {
-        printf("Input file '%s' not found\n", argv[1]);
+        printf("Input file '%s' not found\n", argv[2]);
         return 1;
     }
 
-    int file_size = get_file_size(input_file);
-    unsigned char* file_buffer = calloc(file_size * sizeof(char), 1);
-    for (int buf_pos = 0; buf_pos < file_size; buf_pos++) {
+    long file_size = get_file_size(input_file);
+    unsigned char* file_buffer = calloc(file_size, 1);
+    for (long buf_pos = 0; buf_pos < file_size; buf_pos++) {
         file_buffer[buf_pos] = (unsigned char)getc(input_file);
     }
     fclose(input_file);
 
-    unsigned char* compressed_buffer = calloc(file_size * sizeof(char), 1);  // TODO should be creating the buffer in huffman_compress rather than here to get the size right
+    unsigned char* compressed_buffer = calloc(file_size * 2 + 2048 + 8, 1);
 
     int hzip_result = huffman_compress(file_buffer, compressed_buffer, file_size);
     
@@ -32,9 +32,9 @@ int main(int argc, char** argv) {
         printf("Unsuccessful compression");
     }
 
-    FILE* output_file = fopen(argv[2], "w");
+    FILE* output_file = fopen(argv[1], "wb");
     if (!output_file) {
-        printf("Couldn't write to '%s'\n", argv[2]);
+        printf("Couldn't write to '%s'\n", argv[1]);
         return 1;
     }
     fwrite(compressed_buffer, 1, hzip_result, output_file);

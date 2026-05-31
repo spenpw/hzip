@@ -3,7 +3,7 @@
 #include "pqueue.h"
 
 struct PQueue* create_pqueue() {
-    struct PQueue* queue = calloc(sizeof(struct PQueue), 1);
+    struct PQueue* queue = calloc(1, sizeof(struct PQueue));
     return queue;
 }
 
@@ -18,7 +18,7 @@ void destroy_pqueue(struct PQueue* queue) {
 }
 
 void pqueue_insert(struct PQueue* queue, void* data, const unsigned int key) {
-    struct PQueueNode* node = calloc(sizeof(struct PQueueNode), 1);
+    struct PQueueNode* node = calloc(1, sizeof(struct PQueueNode));
     node->data = data;
     node->key = key;
     if (queue->size == 0) {
